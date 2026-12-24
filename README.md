@@ -89,7 +89,8 @@ sha256sum -c SHA256SUMS.txt
 * **Hanya rekomendasi:** Dikhususkan untuk *restock* pakaian dan bal *thrift* (`pcs` / `pcs/bln`) — tidak mencakup perhitungan keuangan/anggaran, harga pemasok langsung, maupun barang yang mudah rusak.
 * **Anonim:** Tidak ada nama bisnis, penanda wilayah, atau data pemasok yang disertakan dalam artefak publik maupun teks UI.
 
-## Penulis
+## Penulis & Lisensi
 
 Dikelola oleh **Ahmad Yusron Fadil**.
 
+Dilisensikan di bawah Lisensi MIT
