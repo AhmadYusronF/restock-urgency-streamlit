@@ -1,0 +1,49 @@
+ID,Kategori_Anonim,Periode,X1_Sisa_Stok_pcs,X2_Terjual_pcs_bln,X3_Cuaca_Tren_1_10,X4_Momentum_Bulan_1_3,Y_num_Skor_Pakar,Y_kat_Keputusan_Aktual,Split
+S01,CAT_01,Bulan 1,75,105,6,2,60,Pertimbangkan,train
+S02,CAT_01,Bulan 2,30,130,8,3,88,Beli Bal,train
+S03,CAT_01,Bulan 3,120,95,4,1,25,Tunda Beli,train
+S04,CAT_01,Bulan 4,55,120,7,2,72,Beli Bal,test
+S05,CAT_01,Bulan 5,95,100,5,2,45,Pertimbangkan,train
+S06,CAT_02,Bulan 1,25,300,9,3,92,Beli Bal,train
+S07,CAT_02,Bulan 2,60,255,7,2,75,Beli Bal,train
+S08,CAT_02,Bulan 3,85,210,6,2,52,Pertimbangkan,train
+S09,CAT_02,Bulan 4,130,175,4,1,20,Tunda Beli,test
+S10,CAT_02,Bulan 5,45,265,8,2,80,Beli Bal,train
+S11,CAT_03,Bulan 1,35,265,8,3,85,Beli Bal,train
+S12,CAT_03,Bulan 2,115,215,4,1,22,Tunda Beli,test
+S13,CAT_03,Bulan 3,70,240,6,2,55,Pertimbangkan,train
+S14,CAT_03,Bulan 4,40,260,7,2,78,Beli Bal,train
+S15,CAT_01,Bulan 6,40,125,8,3,84,Beli Bal,test
+S16,CAT_04,Bulan 1,125,60,4,1,23,Tunda Beli,test
+S17,CAT_04,Bulan 2,50,75,7,2,74,Beli Bal,train
+S18,CAT_04,Bulan 3,90,65,5,2,48,Pertimbangkan,test
+S19,CAT_05,Bulan 1,30,580,9,3,90,Beli Bal,test
+S20,CAT_02,Bulan 6,72,215,6,2,58,Pertimbangkan,test
+S21,CAT_05,Bulan 2,128,345,4,1,21,Tunda Beli,train
+S22,CAT_05,Bulan 3,52,525,8,3,82,Beli Bal,train
+S23,CAT_05,Bulan 4,98,380,5,2,43,Pertimbangkan,train
+S24,CAT_03,Bulan 5,32,270,8,3,86,Beli Bal,test
+S25,CAT_03,Bulan 6,118,215,4,1,24,Tunda Beli,train
+S26,CAT_06,Bulan 1,68,150,6,2,57,Pertimbangkan,test
+S27,CAT_06,Bulan 2,45,170,7,3,79,Beli Bal,train
+S28,CAT_06,Bulan 3,92,145,5,2,44,Pertimbangkan,train
+S29,CAT_04,Bulan 4,28,80,9,3,91,Beli Bal,train
+S30,CAT_07,Bulan 1,78,80,6,2,54,Pertimbangkan,test
+S31,CAT_04,Bulan 5,132,60,4,1,21,Tunda Beli,train
+S32,CAT_04,Bulan 6,48,75,7,3,77,Beli Bal,train
+S33,CAT_07,Bulan 2,96,75,5,2,43,Pertimbangkan,train
+S34,CAT_07,Bulan 3,35,100,8,2,83,Beli Bal,train
+S35,CAT_07,Bulan 4,122,65,4,1,23,Tunda Beli,train
+S36,CAT_05,Bulan 5,27,585,9,3,91,Beli Bal,train
+S37,CAT_07,Bulan 5,74,85,6,2,55,Pertimbangkan,train
+S38,CAT_06,Bulan 4,135,130,4,1,20,Tunda Beli,train
+S39,CAT_07,Bulan 6,50,110,8,2,79,Beli Bal,test
+S40,CAT_05,Bulan 6,92,390,5,2,46,Pertimbangkan,test
+S41,CAT_06,Bulan 5,38,200,8,3,87,Beli Bal,train
+S42,CAT_08,Bulan 1,120,110,4,1,24,Tunda Beli,train
+S43,CAT_08,Bulan 2,30,195,8,3,88,Beli Bal,train
+S44,CAT_08,Bulan 3,76,140,6,2,53,Pertimbangkan,train
+S45,CAT_08,Bulan 4,126,90,4,1,21,Tunda Beli,train
+S46,CAT_06,Bulan 6,42,175,7,2,76,Beli Bal,test
+S47,CAT_08,Bulan 5,94,125,5,2,42,Pertimbangkan,test
+S48,CAT_08,Bulan 6,54,165,7,3,75,Beli Bal,train

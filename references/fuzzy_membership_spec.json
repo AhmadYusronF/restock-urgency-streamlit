@@ -1,0 +1,191 @@
+{
+  "variables": {
+    "X1": {
+      "name": "Sisa Stok",
+      "unit": "pcs",
+      "universe": [
+        0,
+        150
+      ],
+      "stats_n33": {
+        "Q1": 40,
+        "Median": 70,
+        "Mean": 72.8,
+        "Q3": 98
+      },
+      "calibration_weight_w1": {
+        "Sedikit": 14,
+        "Sedang": 0,
+        "Banyak": -14
+      },
+      "linguistic_sets": {
+        "Sedikit": {
+          "type": "left_shoulder",
+          "params": {
+            "a": 35,
+            "b": 65
+          },
+          "formula": "1 if x <= 35; (65 - x) / 30 if 35 < x < 65; 0 if x >= 65"
+        },
+        "Sedang": {
+          "type": "triangular",
+          "params": {
+            "a": 40,
+            "b": 75,
+            "c": 110
+          },
+          "formula": "0 if x <= 40 or x >= 110; (x - 40) / 35 if 40 < x <= 75; (110 - x) / 35 if 75 < x < 110"
+        },
+        "Banyak": {
+          "type": "right_shoulder",
+          "params": {
+            "a": 85,
+            "b": 120
+          },
+          "formula": "0 if x <= 85; (x - 85) / 35 if 85 < x < 120; 1 if x >= 120"
+        }
+      }
+    },
+    "X2": {
+      "name": "Barang Terjual",
+      "unit": "pcs/bln",
+      "universe": [
+        0,
+        600
+      ],
+      "stats_n33": {
+        "Q1": 95,
+        "Median": 145,
+        "Mean": 188.9,
+        "Q3": 255,
+        "Max": 585
+      },
+      "distribution_note": "Right-skewed due to high volume of Kaos cewe (300-585 pcs/bln). Curves are distributed proportionally over [0, 600] rather than centered on median 145.",
+      "calibration_weight_w2": {
+        "Rendah": -4,
+        "Sedang": 0,
+        "Tinggi": 4
+      },
+      "weight_note": "w2 = 4 (~12% of total max weight 34) acts as a fine adjustment so natural volume differences across categories do not bias smaller-volume categories.",
+      "linguistic_sets": {
+        "Rendah": {
+          "type": "left_shoulder",
+          "params": {
+            "a": 120,
+            "b": 240
+          },
+          "formula": "1 if x <= 120; (240 - x) / 120 if 120 < x < 240; 0 if x >= 240"
+        },
+        "Sedang": {
+          "type": "triangular",
+          "params": {
+            "a": 150,
+            "b": 275,
+            "c": 400
+          },
+          "formula": "0 if x <= 150 or x >= 400; (x - 150) / 125 if 150 < x <= 275; (400 - x) / 125 if 275 < x < 400"
+        },
+        "Tinggi": {
+          "type": "right_shoulder",
+          "params": {
+            "a": 320,
+            "b": 480
+          },
+          "formula": "0 if x <= 320; (x - 320) / 160 if 320 < x < 480; 1 if x >= 480"
+        }
+      }
+    },
+    "X3": {
+      "name": "Cuaca, Tren & Permintaan",
+      "unit": "score 1-10",
+      "universe": [
+        1,
+        10
+      ],
+      "stats_n33": {
+        "Q1": 5,
+        "Median": 6,
+        "Q3": 8
+      },
+      "calibration_weight_w3": {
+        "Sepi": -8,
+        "Normal": 0,
+        "Ramai": 8
+      },
+      "linguistic_sets": {
+        "Sepi": {
+          "type": "left_shoulder",
+          "params": {
+            "a": 4,
+            "b": 6
+          },
+          "formula": "1 if x <= 4; (6 - x) / 2 if 4 < x < 6; 0 if x >= 6"
+        },
+        "Normal": {
+          "type": "triangular",
+          "params": {
+            "a": 4,
+            "b": 6,
+            "c": 8
+          },
+          "formula": "0 if x <= 4 or x >= 8; (x - 4) / 2 if 4 < x <= 6; (8 - x) / 2 if 6 < x < 8"
+        },
+        "Ramai": {
+          "type": "right_shoulder",
+          "params": {
+            "a": 6,
+            "b": 8
+          },
+          "formula": "0 if x <= 6; (x - 6) / 2 if 6 < x < 8; 1 if x >= 8"
+        }
+      }
+    },
+    "X4": {
+      "name": "Momentum Bulan",
+      "unit": "score 1-3",
+      "universe": [
+        1,
+        3
+      ],
+      "calibration_weight_w4": {
+        "Sepi": -8,
+        "Normal": 0,
+        "Ramai": 8
+      },
+      "linguistic_sets": {
+        "Sepi": {
+          "type": "left_shoulder",
+          "params": {
+            "a": 1,
+            "b": 2
+          },
+          "formula": "1 if x <= 1; 2 - x if 1 < x < 2; 0 if x >= 2"
+        },
+        "Normal": {
+          "type": "triangular",
+          "params": {
+            "a": 1,
+            "b": 2,
+            "c": 3
+          },
+          "formula": "0 if x <= 1 or x >= 3; x - 1 if 1 < x <= 2; 3 - x if 2 < x < 3"
+        },
+        "Ramai": {
+          "type": "right_shoulder",
+          "params": {
+            "a": 2,
+            "b": 3
+          },
+          "formula": "0 if x <= 2; x - 2 if 2 < x < 3; 1 if x >= 3"
+        }
+      }
+    }
+  },
+  "calibrated_consequent_formula": "z_i = 56 + w1 + w2 + w3 + w4",
+  "base_constant": 56,
+  "max_total_weight": 34,
+  "output_range_from_formula": [
+    22,
+    90
+  ]
+}

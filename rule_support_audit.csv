@@ -1,0 +1,82 @@
+rule_id,X1,X2,X3,X4,old_source_flag,old_z_i,new_source_flag,sum_alpha_train,low_alpha,new_z_i,delta_z,calibrated_z_i,source_formula,activating_train_ids
+R01,sedikit,rendah,sepi,sepi,calibrated,50.0,calibrated,,false,50.000000,+0.000000,50.00,56 + w1 + w2 + w3 + w4,
+R02,sedikit,rendah,sepi,normal,calibrated,58.0,calibrated,,false,58.000000,+0.000000,58.00,56 + w1 + w2 + w3 + w4,
+R03,sedikit,rendah,sepi,ramai,calibrated,66.0,calibrated,,false,66.000000,+0.000000,66.00,56 + w1 + w2 + w3 + w4,
+R04,sedikit,rendah,normal,sepi,calibrated,58.0,calibrated,,false,58.000000,+0.000000,58.00,56 + w1 + w2 + w3 + w4,
+R05,sedikit,rendah,normal,normal,calibrated,66.0,empirical,0.500000,false,74.000000,+8.000000,66.00,sum(alpha_ij * y_j) / sum(alpha_ij),S17(0.500000)
+R06,sedikit,rendah,normal,ramai,calibrated,74.0,empirical,1.366667,false,77.195122,+3.195122,74.00,sum(alpha_ij * y_j) / sum(alpha_ij),S27(0.500000); S32(0.500000); S48(0.366667)
+R07,sedikit,rendah,ramai,sepi,calibrated,66.0,calibrated,,false,66.000000,+0.000000,66.00,56 + w1 + w2 + w3 + w4,
+R08,sedikit,rendah,ramai,normal,calibrated,74.0,empirical,1.500000,false,80.000000,+6.000000,74.00,sum(alpha_ij * y_j) / sum(alpha_ij),S17(0.500000); S34(1.000000)
+R09,sedikit,rendah,ramai,ramai,empirical,84.97,empirical,3.991667,false,84.968685,-0.001315,82.00,sum(alpha_ij * y_j) / sum(alpha_ij),S02(0.916667); S27(0.500000); S29(1.000000); S32(0.500000); S41(0.333333); S43(0.375000); S48(0.366667)
+R10,sedikit,sedang,sepi,sepi,calibrated,54.0,calibrated,,false,54.000000,+0.000000,54.00,56 + w1 + w2 + w3 + w4,
+R11,sedikit,sedang,sepi,normal,calibrated,62.0,calibrated,,false,62.000000,+0.000000,62.00,56 + w1 + w2 + w3 + w4,
+R12,sedikit,sedang,sepi,ramai,calibrated,70.0,calibrated,,false,70.000000,+0.000000,70.00,56 + w1 + w2 + w3 + w4,
+R13,sedikit,sedang,normal,sepi,calibrated,62.0,calibrated,,false,62.000000,+0.000000,62.00,56 + w1 + w2 + w3 + w4,
+R14,sedikit,sedang,normal,normal,empirical,77.25,empirical,0.666667,false,77.250000,+0.000000,70.00,sum(alpha_ij * y_j) / sum(alpha_ij),S07(0.166667); S14(0.500000)
+R15,sedikit,sedang,normal,ramai,calibrated,78.0,empirical,0.280000,true,77.285714,-0.714286,78.00,sum(alpha_ij * y_j) / sum(alpha_ij),S27(0.160000); S48(0.120000)
+R16,sedikit,sedang,ramai,sepi,calibrated,70.0,calibrated,,false,70.000000,+0.000000,70.00,56 + w1 + w2 + w3 + w4,
+R17,sedikit,sedang,ramai,normal,empirical,78.62,empirical,1.333333,false,78.625000,+0.005000,78.00,sum(alpha_ij * y_j) / sum(alpha_ij),S07(0.166667); S10(0.666667); S14(0.500000)
+R18,sedikit,sedang,ramai,ramai,calibrated,86.0,empirical,2.760000,false,86.927536,+0.927536,86.00,sum(alpha_ij * y_j) / sum(alpha_ij),S06(0.800000); S11(0.920000); S27(0.160000); S41(0.400000); S43(0.360000); S48(0.120000)
+R19,sedikit,tinggi,sepi,sepi,calibrated,58.0,calibrated,,false,58.000000,+0.000000,58.00,56 + w1 + w2 + w3 + w4,
+R20,sedikit,tinggi,sepi,normal,calibrated,66.0,calibrated,,false,66.000000,+0.000000,66.00,56 + w1 + w2 + w3 + w4,
+R21,sedikit,tinggi,sepi,ramai,calibrated,74.0,calibrated,,false,74.000000,+0.000000,74.00,56 + w1 + w2 + w3 + w4,
+R22,sedikit,tinggi,normal,sepi,calibrated,66.0,calibrated,,false,66.000000,+0.000000,66.00,56 + w1 + w2 + w3 + w4,
+R23,sedikit,tinggi,normal,normal,calibrated,74.0,calibrated,,false,74.000000,+0.000000,74.00,56 + w1 + w2 + w3 + w4,
+R24,sedikit,tinggi,normal,ramai,calibrated,82.0,calibrated,,false,82.000000,+0.000000,82.00,56 + w1 + w2 + w3 + w4,
+R25,sedikit,tinggi,ramai,sepi,calibrated,74.0,calibrated,,false,74.000000,+0.000000,74.00,56 + w1 + w2 + w3 + w4,
+R26,sedikit,tinggi,ramai,normal,calibrated,82.0,calibrated,,false,82.000000,+0.000000,82.00,56 + w1 + w2 + w3 + w4,
+R27,sedikit,tinggi,ramai,ramai,empirical,88.28,empirical,1.433333,false,88.279070,-0.000930,90.00,sum(alpha_ij * y_j) / sum(alpha_ij),S22(0.433333); S36(1.000000)
+R28,sedang,rendah,sepi,sepi,calibrated,36.0,calibrated,,false,36.000000,+0.000000,36.00,56 + w1 + w2 + w3 + w4,
+R29,sedang,rendah,sepi,normal,calibrated,44.0,empirical,1.328571,false,44.021505,+0.021505,44.00,sum(alpha_ij * y_j) / sum(alpha_ij),S05(0.428571); S28(0.500000); S33(0.400000)
+R30,sedang,rendah,sepi,ramai,calibrated,52.0,calibrated,,false,52.000000,+0.000000,52.00,56 + w1 + w2 + w3 + w4,
+R31,sedang,rendah,normal,sepi,calibrated,44.0,calibrated,,false,44.000000,+0.000000,44.00,56 + w1 + w2 + w3 + w4,
+R32,sedang,rendah,normal,normal,empirical,53.59,empirical,4.669048,false,53.592045,+0.002045,52.00,sum(alpha_ij * y_j) / sum(alpha_ij),S01(1.000000); S05(0.428571); S08(0.250000); S17(0.285714); S28(0.500000); S33(0.400000); S37(0.971429); S44(0.833333)
+R33,sedang,rendah,normal,ramai,calibrated,60.0,empirical,0.771429,false,76.333333,+16.333333,60.00,sum(alpha_ij * y_j) / sum(alpha_ij),S27(0.142857); S32(0.228571); S48(0.400000)
+R34,sedang,rendah,ramai,sepi,calibrated,52.0,calibrated,,false,52.000000,+0.000000,52.00,56 + w1 + w2 + w3 + w4,
+R35,sedang,rendah,ramai,normal,empirical,85.73,empirical,0.285714,true,74.000000,-11.730000,60.00,sum(alpha_ij * y_j) / sum(alpha_ij),S17(0.285714)
+R36,sedang,rendah,ramai,ramai,calibrated,68.0,empirical,0.771429,false,76.333333,+8.333333,68.00,sum(alpha_ij * y_j) / sum(alpha_ij),S27(0.142857); S32(0.228571); S48(0.400000)
+R37,sedang,sedang,sepi,sepi,calibrated,40.0,calibrated,,false,40.000000,+0.000000,40.00,56 + w1 + w2 + w3 + w4,
+R38,sedang,sedang,sepi,normal,calibrated,48.0,empirical,0.160000,true,43.000000,-5.000000,48.00,sum(alpha_ij * y_j) / sum(alpha_ij),S23(0.160000)
+R39,sedang,sedang,sepi,ramai,calibrated,56.0,calibrated,,false,56.000000,+0.000000,56.00,56 + w1 + w2 + w3 + w4,
+R40,sedang,sedang,normal,sepi,calibrated,48.0,calibrated,,false,48.000000,+0.000000,48.00,56 + w1 + w2 + w3 + w4,
+R41,sedang,sedang,normal,normal,empirical,58.57,empirical,1.860000,false,58.569892,-0.000108,56.00,sum(alpha_ij * y_j) / sum(alpha_ij),S07(0.500000); S08(0.480000); S13(0.720000); S23(0.160000)
+R42,sedang,sedang,normal,ramai,calibrated,64.0,empirical,0.262857,true,77.173913,+13.173913,64.00,sum(alpha_ij * y_j) / sum(alpha_ij),S27(0.142857); S48(0.120000)
+R43,sedang,sedang,ramai,sepi,calibrated,56.0,calibrated,,false,56.000000,+0.000000,56.00,56 + w1 + w2 + w3 + w4,
+R44,sedang,sedang,ramai,normal,empirical,76.11,empirical,0.642857,false,76.111111,+0.001111,64.00,sum(alpha_ij * y_j) / sum(alpha_ij),S07(0.500000); S10(0.142857)
+R45,sedang,sedang,ramai,ramai,calibrated,72.0,empirical,0.262857,true,77.173913,+5.173913,72.00,sum(alpha_ij * y_j) / sum(alpha_ij),S27(0.142857); S48(0.120000)
+R46,sedang,tinggi,sepi,sepi,calibrated,44.0,calibrated,,false,44.000000,+0.000000,44.00,56 + w1 + w2 + w3 + w4,
+R47,sedang,tinggi,sepi,normal,calibrated,52.0,empirical,0.342857,true,43.000000,-9.000000,52.00,sum(alpha_ij * y_j) / sum(alpha_ij),S23(0.342857)
+R48,sedang,tinggi,sepi,ramai,calibrated,60.0,calibrated,,false,60.000000,+0.000000,60.00,56 + w1 + w2 + w3 + w4,
+R49,sedang,tinggi,normal,sepi,calibrated,52.0,calibrated,,false,52.000000,+0.000000,52.00,56 + w1 + w2 + w3 + w4,
+R50,sedang,tinggi,normal,normal,calibrated,60.0,empirical,0.342857,true,43.000000,-17.000000,60.00,sum(alpha_ij * y_j) / sum(alpha_ij),S23(0.342857)
+R51,sedang,tinggi,normal,ramai,calibrated,68.0,calibrated,,false,68.000000,+0.000000,68.00,56 + w1 + w2 + w3 + w4,
+R52,sedang,tinggi,ramai,sepi,calibrated,60.0,calibrated,,false,60.000000,+0.000000,60.00,56 + w1 + w2 + w3 + w4,
+R53,sedang,tinggi,ramai,normal,calibrated,68.0,calibrated,,false,68.000000,+0.000000,68.00,56 + w1 + w2 + w3 + w4,
+R54,sedang,tinggi,ramai,ramai,calibrated,76.0,empirical,0.342857,true,82.000000,+6.000000,76.00,sum(alpha_ij * y_j) / sum(alpha_ij),S22(0.342857)
+R55,banyak,rendah,sepi,sepi,empirical,22.42,empirical,6.125000,false,22.421769,+0.001769,22.00,sum(alpha_ij * y_j) / sum(alpha_ij),S03(1.000000); S25(0.208333); S31(1.000000); S35(1.000000); S38(0.916667); S42(1.000000); S45(1.000000)
+R56,banyak,rendah,sepi,normal,calibrated,30.0,empirical,0.800000,false,43.964286,+13.964286,30.00,sum(alpha_ij * y_j) / sum(alpha_ij),S05(0.285714); S28(0.200000); S33(0.314286)
+R57,banyak,rendah,sepi,ramai,calibrated,38.0,calibrated,,false,38.000000,+0.000000,38.00,56 + w1 + w2 + w3 + w4,
+R58,banyak,rendah,normal,sepi,calibrated,30.0,calibrated,,false,30.000000,+0.000000,30.00,56 + w1 + w2 + w3 + w4,
+R59,banyak,rendah,normal,normal,calibrated,38.0,empirical,0.800000,false,43.964286,+5.964286,38.00,sum(alpha_ij * y_j) / sum(alpha_ij),S05(0.285714); S28(0.200000); S33(0.314286)
+R60,banyak,rendah,normal,ramai,calibrated,46.0,calibrated,,false,46.000000,+0.000000,46.00,56 + w1 + w2 + w3 + w4,
+R61,banyak,rendah,ramai,sepi,calibrated,38.0,calibrated,,false,38.000000,+0.000000,38.00,56 + w1 + w2 + w3 + w4,
+R62,banyak,rendah,ramai,normal,calibrated,46.0,calibrated,,false,46.000000,+0.000000,46.00,56 + w1 + w2 + w3 + w4,
+R63,banyak,rendah,ramai,ramai,calibrated,54.0,calibrated,,false,54.000000,+0.000000,54.00,56 + w1 + w2 + w3 + w4,
+R64,banyak,sedang,sepi,sepi,empirical,22.62,empirical,0.960000,false,22.625000,+0.005000,26.00,sum(alpha_ij * y_j) / sum(alpha_ij),S21(0.440000); S25(0.520000)
+R65,banyak,sedang,sepi,normal,calibrated,34.0,empirical,0.160000,true,43.000000,+9.000000,34.00,sum(alpha_ij * y_j) / sum(alpha_ij),S23(0.160000)
+R66,banyak,sedang,sepi,ramai,calibrated,42.0,calibrated,,false,42.000000,+0.000000,42.00,56 + w1 + w2 + w3 + w4,
+R67,banyak,sedang,normal,sepi,calibrated,34.0,calibrated,,false,34.000000,+0.000000,34.00,56 + w1 + w2 + w3 + w4,
+R68,banyak,sedang,normal,normal,calibrated,42.0,empirical,0.160000,true,43.000000,+1.000000,42.00,sum(alpha_ij * y_j) / sum(alpha_ij),S23(0.160000)
+R69,banyak,sedang,normal,ramai,calibrated,50.0,calibrated,,false,50.000000,+0.000000,50.00,56 + w1 + w2 + w3 + w4,
+R70,banyak,sedang,ramai,sepi,calibrated,42.0,calibrated,,false,42.000000,+0.000000,42.00,56 + w1 + w2 + w3 + w4,
+R71,banyak,sedang,ramai,normal,calibrated,50.0,calibrated,,false,50.000000,+0.000000,50.00,56 + w1 + w2 + w3 + w4,
+R72,banyak,sedang,ramai,ramai,calibrated,58.0,calibrated,,false,58.000000,+0.000000,58.00,56 + w1 + w2 + w3 + w4,
+R73,banyak,tinggi,sepi,sepi,calibrated,30.0,empirical,0.156250,true,21.000000,-9.000000,30.00,sum(alpha_ij * y_j) / sum(alpha_ij),S21(0.156250)
+R74,banyak,tinggi,sepi,normal,calibrated,38.0,empirical,0.371429,true,43.000000,+5.000000,38.00,sum(alpha_ij * y_j) / sum(alpha_ij),S23(0.371429)
+R75,banyak,tinggi,sepi,ramai,calibrated,46.0,calibrated,,false,46.000000,+0.000000,46.00,56 + w1 + w2 + w3 + w4,
+R76,banyak,tinggi,normal,sepi,calibrated,38.0,calibrated,,false,38.000000,+0.000000,38.00,56 + w1 + w2 + w3 + w4,
+R77,banyak,tinggi,normal,normal,calibrated,46.0,empirical,0.371429,true,43.000000,-3.000000,46.00,sum(alpha_ij * y_j) / sum(alpha_ij),S23(0.371429)
+R78,banyak,tinggi,normal,ramai,calibrated,54.0,calibrated,,false,54.000000,+0.000000,54.00,56 + w1 + w2 + w3 + w4,
+R79,banyak,tinggi,ramai,sepi,calibrated,46.0,calibrated,,false,46.000000,+0.000000,46.00,56 + w1 + w2 + w3 + w4,
+R80,banyak,tinggi,ramai,normal,calibrated,54.0,calibrated,,false,54.000000,+0.000000,54.00,56 + w1 + w2 + w3 + w4,
+R81,banyak,tinggi,ramai,ramai,calibrated,62.0,calibrated,,false,62.000000,+0.000000,62.00,56 + w1 + w2 + w3 + w4,

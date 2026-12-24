@@ -1,0 +1,61 @@
+{
+  "universe": [
+    0,
+    100
+  ],
+  "derived_from": "33 training rows (Penyusunan)",
+  "training_ranges": {
+    "Tunda Beli": {
+      "min": 20,
+      "max": 25,
+      "n": 8
+    },
+    "Pertimbangkan": {
+      "min": 43,
+      "max": 60,
+      "n": 9
+    },
+    "Beli Bal": {
+      "min": 74,
+      "max": 92,
+      "n": 16
+    }
+  },
+  "midpoint_calculations": {
+    "Tunda_Beli_vs_Pertimbangkan": {
+      "raw_midpoint": 34.0,
+      "formula": "(25 + 43) / 2",
+      "rounded_cutoff": 35
+    },
+    "Pertimbangkan_vs_Beli_Bal": {
+      "raw_midpoint": 67.0,
+      "formula": "(60 + 74) / 2",
+      "rounded_cutoff": 65
+    }
+  },
+  "decision_bands": [
+    {
+      "category": "Tunda Beli",
+      "condition": "0 <= Y < 35",
+      "lower": 0,
+      "upper": 35,
+      "upper_inclusive": false
+    },
+    {
+      "category": "Pertimbangkan",
+      "condition": "35 <= Y <= 65",
+      "lower": 35,
+      "upper": 65,
+      "lower_inclusive": true,
+      "upper_inclusive": true
+    },
+    {
+      "category": "Beli Bal",
+      "condition": "65 < Y <= 100",
+      "lower": 65,
+      "upper": 100,
+      "lower_inclusive": false,
+      "upper_inclusive": true
+    }
+  ]
+}

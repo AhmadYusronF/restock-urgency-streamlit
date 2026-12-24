@@ -1,0 +1,1239 @@
+{
+  "schema_version": "2.0.0",
+  "release_tag": "v2.0.0",
+  "method": "zero_order_takagi_sugeno",
+  "consequent_policy": "section_3_6_2_empirical_if_support_gt_zero",
+  "t_norm": "min",
+  "defuzzification": "weighted_average",
+  "base_constant": 56,
+  "max_total_weight": 34,
+  "consequent_formula": "z_i = 56 + w1 + w2 + w3 + w4",
+  "output_universe": [
+    0,
+    100
+  ],
+  "output_range_formula": [
+    22,
+    90
+  ],
+  "low_alpha_threshold": 0.5,
+  "parity_tolerance": 0.05,
+  "domain_scope": "non_perishable_clothing_thrift_bale",
+  "error_codes": [
+    "ERR_INVALID_INPUT",
+    "ERR_ZERO_ALPHA",
+    "ERR_CHECKSUM_MISMATCH"
+  ],
+  "coverage_metadata": {
+    "dataset_total": 48,
+    "train_count": 33,
+    "test_count": 15,
+    "total_rules": 81,
+    "triggered_rules_train": 31,
+    "untriggered_rules_train": 50,
+    "solid_triggered_rules_train": 18,
+    "low_alpha_rules_train": 13,
+    "low_alpha_threshold": 0.5,
+    "empirical_flag_rules": 31,
+    "calibrated_flag_rules": 50
+  },
+  "decision_bands": [
+    {
+      "category_id": "tunda_beli",
+      "condition": "0 <= Y < 35",
+      "lower": 0,
+      "upper": 35,
+      "lower_inclusive": true,
+      "upper_inclusive": false
+    },
+    {
+      "category_id": "pertimbangkan",
+      "condition": "35 <= Y <= 65",
+      "lower": 35,
+      "upper": 65,
+      "lower_inclusive": true,
+      "upper_inclusive": true
+    },
+    {
+      "category_id": "beli_bal",
+      "condition": "65 < Y <= 100",
+      "lower": 65,
+      "upper": 100,
+      "lower_inclusive": false,
+      "upper_inclusive": true
+    }
+  ],
+  "training_ranges": {
+    "tunda_beli": {
+      "min": 20,
+      "max": 25,
+      "n": 8
+    },
+    "pertimbangkan": {
+      "min": 43,
+      "max": 60,
+      "n": 9
+    },
+    "beli_bal": {
+      "min": 74,
+      "max": 92,
+      "n": 16
+    }
+  },
+  "midpoint_calculations": {
+    "tunda_beli_vs_pertimbangkan": {
+      "raw_midpoint": 34.0,
+      "formula": "(25 + 43) / 2",
+      "rounded_cutoff": 35
+    },
+    "pertimbangkan_vs_beli_bal": {
+      "raw_midpoint": 67.0,
+      "formula": "(60 + 74) / 2",
+      "rounded_cutoff": 65
+    }
+  },
+  "variables": {
+    "X1": {
+      "unit": "pcs",
+      "input_type": "integer",
+      "universe": [
+        0,
+        150
+      ],
+      "calibration_weight": {
+        "sedikit": 14,
+        "sedang": 0,
+        "banyak": -14
+      },
+      "linguistic_sets": {
+        "sedikit": {
+          "type": "left_shoulder",
+          "params": {
+            "a": 35,
+            "b": 65
+          }
+        },
+        "sedang": {
+          "type": "triangular",
+          "params": {
+            "a": 40,
+            "b": 75,
+            "c": 110
+          }
+        },
+        "banyak": {
+          "type": "right_shoulder",
+          "params": {
+            "a": 85,
+            "b": 120
+          }
+        }
+      },
+      "stats_n33": {
+        "Q1": 40,
+        "Median": 70,
+        "Mean": 72.8,
+        "Q3": 98
+      }
+    },
+    "X2": {
+      "unit": "pcs/bln",
+      "input_type": "integer",
+      "universe": [
+        0,
+        600
+      ],
+      "calibration_weight": {
+        "rendah": -4,
+        "sedang": 0,
+        "tinggi": 4
+      },
+      "linguistic_sets": {
+        "rendah": {
+          "type": "left_shoulder",
+          "params": {
+            "a": 120,
+            "b": 240
+          }
+        },
+        "sedang": {
+          "type": "triangular",
+          "params": {
+            "a": 150,
+            "b": 275,
+            "c": 400
+          }
+        },
+        "tinggi": {
+          "type": "right_shoulder",
+          "params": {
+            "a": 320,
+            "b": 480
+          }
+        }
+      },
+      "stats_n33": {
+        "Q1": 95,
+        "Median": 145,
+        "Mean": 188.9,
+        "Q3": 255,
+        "Max": 585
+      },
+      "distribution_note": "Right-skewed due to high volume of CAT_05 (300-585 pcs/bln). Curves are distributed proportionally over [0, 600] rather than centered on median 145.",
+      "weight_note": "w2 = 4 (~12% of max_total_weight 34) acts as a fine adjustment so natural volume differences across categories do not bias smaller-volume categories."
+    },
+    "X3": {
+      "unit": "scale_1-10",
+      "input_type": "integer",
+      "universe": [
+        1,
+        10
+      ],
+      "calibration_weight": {
+        "sepi": -8,
+        "normal": 0,
+        "ramai": 8
+      },
+      "linguistic_sets": {
+        "sepi": {
+          "type": "left_shoulder",
+          "params": {
+            "a": 4,
+            "b": 6
+          }
+        },
+        "normal": {
+          "type": "triangular",
+          "params": {
+            "a": 4,
+            "b": 6,
+            "c": 8
+          }
+        },
+        "ramai": {
+          "type": "right_shoulder",
+          "params": {
+            "a": 6,
+            "b": 8
+          }
+        }
+      },
+      "stats_n33": {
+        "Q1": 5,
+        "Median": 6,
+        "Q3": 8
+      }
+    },
+    "X4": {
+      "unit": "scale_1-3",
+      "input_type": "integer",
+      "universe": [
+        1,
+        3
+      ],
+      "calibration_weight": {
+        "sepi": -8,
+        "normal": 0,
+        "ramai": 8
+      },
+      "linguistic_sets": {
+        "sepi": {
+          "type": "left_shoulder",
+          "params": {
+            "a": 1,
+            "b": 2
+          }
+        },
+        "normal": {
+          "type": "triangular",
+          "params": {
+            "a": 1,
+            "b": 2,
+            "c": 3
+          }
+        },
+        "ramai": {
+          "type": "right_shoulder",
+          "params": {
+            "a": 2,
+            "b": 3
+          }
+        }
+      }
+    }
+  },
+  "rules": [
+    {
+      "rule_id": "R01",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "rendah",
+        "X3": "sepi",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 50.0
+    },
+    {
+      "rule_id": "R02",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "rendah",
+        "X3": "sepi",
+        "X4": "normal"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 58.0
+    },
+    {
+      "rule_id": "R03",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "rendah",
+        "X3": "sepi",
+        "X4": "ramai"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 66.0
+    },
+    {
+      "rule_id": "R04",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "rendah",
+        "X3": "normal",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 58.0
+    },
+    {
+      "rule_id": "R05",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "rendah",
+        "X3": "normal",
+        "X4": "normal"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.5,
+      "z_i": 74.0
+    },
+    {
+      "rule_id": "R06",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "rendah",
+        "X3": "normal",
+        "X4": "ramai"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 1.3666666666666667,
+      "z_i": 77.1951219512195
+    },
+    {
+      "rule_id": "R07",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "rendah",
+        "X3": "ramai",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 66.0
+    },
+    {
+      "rule_id": "R08",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "rendah",
+        "X3": "ramai",
+        "X4": "normal"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 1.5,
+      "z_i": 80.0
+    },
+    {
+      "rule_id": "R09",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "rendah",
+        "X3": "ramai",
+        "X4": "ramai"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 3.9916666666666667,
+      "z_i": 84.96868475991648
+    },
+    {
+      "rule_id": "R10",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "sedang",
+        "X3": "sepi",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 54.0
+    },
+    {
+      "rule_id": "R11",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "sedang",
+        "X3": "sepi",
+        "X4": "normal"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 62.0
+    },
+    {
+      "rule_id": "R12",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "sedang",
+        "X3": "sepi",
+        "X4": "ramai"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 70.0
+    },
+    {
+      "rule_id": "R13",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "sedang",
+        "X3": "normal",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 62.0
+    },
+    {
+      "rule_id": "R14",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "sedang",
+        "X3": "normal",
+        "X4": "normal"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.6666666666666666,
+      "z_i": 77.25
+    },
+    {
+      "rule_id": "R15",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "sedang",
+        "X3": "normal",
+        "X4": "ramai"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.28,
+      "z_i": 77.28571428571428
+    },
+    {
+      "rule_id": "R16",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "sedang",
+        "X3": "ramai",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 70.0
+    },
+    {
+      "rule_id": "R17",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "sedang",
+        "X3": "ramai",
+        "X4": "normal"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 1.3333333333333333,
+      "z_i": 78.625
+    },
+    {
+      "rule_id": "R18",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "sedang",
+        "X3": "ramai",
+        "X4": "ramai"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 2.7600000000000002,
+      "z_i": 86.92753623188406
+    },
+    {
+      "rule_id": "R19",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "tinggi",
+        "X3": "sepi",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 58.0
+    },
+    {
+      "rule_id": "R20",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "tinggi",
+        "X3": "sepi",
+        "X4": "normal"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 66.0
+    },
+    {
+      "rule_id": "R21",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "tinggi",
+        "X3": "sepi",
+        "X4": "ramai"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 74.0
+    },
+    {
+      "rule_id": "R22",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "tinggi",
+        "X3": "normal",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 66.0
+    },
+    {
+      "rule_id": "R23",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "tinggi",
+        "X3": "normal",
+        "X4": "normal"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 74.0
+    },
+    {
+      "rule_id": "R24",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "tinggi",
+        "X3": "normal",
+        "X4": "ramai"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 82.0
+    },
+    {
+      "rule_id": "R25",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "tinggi",
+        "X3": "ramai",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 74.0
+    },
+    {
+      "rule_id": "R26",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "tinggi",
+        "X3": "ramai",
+        "X4": "normal"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 82.0
+    },
+    {
+      "rule_id": "R27",
+      "antecedents": {
+        "X1": "sedikit",
+        "X2": "tinggi",
+        "X3": "ramai",
+        "X4": "ramai"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 1.4333333333333333,
+      "z_i": 88.27906976744185
+    },
+    {
+      "rule_id": "R28",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "rendah",
+        "X3": "sepi",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 36.0
+    },
+    {
+      "rule_id": "R29",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "rendah",
+        "X3": "sepi",
+        "X4": "normal"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 1.3285714285714287,
+      "z_i": 44.021505376344074
+    },
+    {
+      "rule_id": "R30",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "rendah",
+        "X3": "sepi",
+        "X4": "ramai"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 52.0
+    },
+    {
+      "rule_id": "R31",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "rendah",
+        "X3": "normal",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 44.0
+    },
+    {
+      "rule_id": "R32",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "rendah",
+        "X3": "normal",
+        "X4": "normal"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 4.669047619047619,
+      "z_i": 53.592044875063735
+    },
+    {
+      "rule_id": "R33",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "rendah",
+        "X3": "normal",
+        "X4": "ramai"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.7714285714285715,
+      "z_i": 76.33333333333333
+    },
+    {
+      "rule_id": "R34",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "rendah",
+        "X3": "ramai",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 52.0
+    },
+    {
+      "rule_id": "R35",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "rendah",
+        "X3": "ramai",
+        "X4": "normal"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.2857142857142857,
+      "z_i": 74.0
+    },
+    {
+      "rule_id": "R36",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "rendah",
+        "X3": "ramai",
+        "X4": "ramai"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.7714285714285715,
+      "z_i": 76.33333333333333
+    },
+    {
+      "rule_id": "R37",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "sedang",
+        "X3": "sepi",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 40.0
+    },
+    {
+      "rule_id": "R38",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "sedang",
+        "X3": "sepi",
+        "X4": "normal"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.16,
+      "z_i": 43.0
+    },
+    {
+      "rule_id": "R39",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "sedang",
+        "X3": "sepi",
+        "X4": "ramai"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 56.0
+    },
+    {
+      "rule_id": "R40",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "sedang",
+        "X3": "normal",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 48.0
+    },
+    {
+      "rule_id": "R41",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "sedang",
+        "X3": "normal",
+        "X4": "normal"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 1.8599999999999999,
+      "z_i": 58.56989247311828
+    },
+    {
+      "rule_id": "R42",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "sedang",
+        "X3": "normal",
+        "X4": "ramai"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.26285714285714284,
+      "z_i": 77.17391304347827
+    },
+    {
+      "rule_id": "R43",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "sedang",
+        "X3": "ramai",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 56.0
+    },
+    {
+      "rule_id": "R44",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "sedang",
+        "X3": "ramai",
+        "X4": "normal"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.6428571428571428,
+      "z_i": 76.11111111111113
+    },
+    {
+      "rule_id": "R45",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "sedang",
+        "X3": "ramai",
+        "X4": "ramai"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.26285714285714284,
+      "z_i": 77.17391304347827
+    },
+    {
+      "rule_id": "R46",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "tinggi",
+        "X3": "sepi",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 44.0
+    },
+    {
+      "rule_id": "R47",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "tinggi",
+        "X3": "sepi",
+        "X4": "normal"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.34285714285714286,
+      "z_i": 43.0
+    },
+    {
+      "rule_id": "R48",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "tinggi",
+        "X3": "sepi",
+        "X4": "ramai"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 60.0
+    },
+    {
+      "rule_id": "R49",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "tinggi",
+        "X3": "normal",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 52.0
+    },
+    {
+      "rule_id": "R50",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "tinggi",
+        "X3": "normal",
+        "X4": "normal"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.34285714285714286,
+      "z_i": 43.0
+    },
+    {
+      "rule_id": "R51",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "tinggi",
+        "X3": "normal",
+        "X4": "ramai"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 68.0
+    },
+    {
+      "rule_id": "R52",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "tinggi",
+        "X3": "ramai",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 60.0
+    },
+    {
+      "rule_id": "R53",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "tinggi",
+        "X3": "ramai",
+        "X4": "normal"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 68.0
+    },
+    {
+      "rule_id": "R54",
+      "antecedents": {
+        "X1": "sedang",
+        "X2": "tinggi",
+        "X3": "ramai",
+        "X4": "ramai"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.34285714285714286,
+      "z_i": 82.0
+    },
+    {
+      "rule_id": "R55",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "rendah",
+        "X3": "sepi",
+        "X4": "sepi"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 6.125,
+      "z_i": 22.42176870748299
+    },
+    {
+      "rule_id": "R56",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "rendah",
+        "X3": "sepi",
+        "X4": "normal"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.8,
+      "z_i": 43.96428571428571
+    },
+    {
+      "rule_id": "R57",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "rendah",
+        "X3": "sepi",
+        "X4": "ramai"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 38.0
+    },
+    {
+      "rule_id": "R58",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "rendah",
+        "X3": "normal",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 30.0
+    },
+    {
+      "rule_id": "R59",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "rendah",
+        "X3": "normal",
+        "X4": "normal"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.8,
+      "z_i": 43.96428571428571
+    },
+    {
+      "rule_id": "R60",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "rendah",
+        "X3": "normal",
+        "X4": "ramai"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 46.0
+    },
+    {
+      "rule_id": "R61",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "rendah",
+        "X3": "ramai",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 38.0
+    },
+    {
+      "rule_id": "R62",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "rendah",
+        "X3": "ramai",
+        "X4": "normal"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 46.0
+    },
+    {
+      "rule_id": "R63",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "rendah",
+        "X3": "ramai",
+        "X4": "ramai"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 54.0
+    },
+    {
+      "rule_id": "R64",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "sedang",
+        "X3": "sepi",
+        "X4": "sepi"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.96,
+      "z_i": 22.625
+    },
+    {
+      "rule_id": "R65",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "sedang",
+        "X3": "sepi",
+        "X4": "normal"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.16,
+      "z_i": 43.0
+    },
+    {
+      "rule_id": "R66",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "sedang",
+        "X3": "sepi",
+        "X4": "ramai"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 42.0
+    },
+    {
+      "rule_id": "R67",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "sedang",
+        "X3": "normal",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 34.0
+    },
+    {
+      "rule_id": "R68",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "sedang",
+        "X3": "normal",
+        "X4": "normal"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.16,
+      "z_i": 43.0
+    },
+    {
+      "rule_id": "R69",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "sedang",
+        "X3": "normal",
+        "X4": "ramai"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 50.0
+    },
+    {
+      "rule_id": "R70",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "sedang",
+        "X3": "ramai",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 42.0
+    },
+    {
+      "rule_id": "R71",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "sedang",
+        "X3": "ramai",
+        "X4": "normal"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 50.0
+    },
+    {
+      "rule_id": "R72",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "sedang",
+        "X3": "ramai",
+        "X4": "ramai"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 58.0
+    },
+    {
+      "rule_id": "R73",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "tinggi",
+        "X3": "sepi",
+        "X4": "sepi"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.15625,
+      "z_i": 21.0
+    },
+    {
+      "rule_id": "R74",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "tinggi",
+        "X3": "sepi",
+        "X4": "normal"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.37142857142857144,
+      "z_i": 43.0
+    },
+    {
+      "rule_id": "R75",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "tinggi",
+        "X3": "sepi",
+        "X4": "ramai"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 46.0
+    },
+    {
+      "rule_id": "R76",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "tinggi",
+        "X3": "normal",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 38.0
+    },
+    {
+      "rule_id": "R77",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "tinggi",
+        "X3": "normal",
+        "X4": "normal"
+      },
+      "source_flag": "empirical",
+      "sum_alpha_train": 0.37142857142857144,
+      "z_i": 43.0
+    },
+    {
+      "rule_id": "R78",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "tinggi",
+        "X3": "normal",
+        "X4": "ramai"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 54.0
+    },
+    {
+      "rule_id": "R79",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "tinggi",
+        "X3": "ramai",
+        "X4": "sepi"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 46.0
+    },
+    {
+      "rule_id": "R80",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "tinggi",
+        "X3": "ramai",
+        "X4": "normal"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 54.0
+    },
+    {
+      "rule_id": "R81",
+      "antecedents": {
+        "X1": "banyak",
+        "X2": "tinggi",
+        "X3": "ramai",
+        "X4": "ramai"
+      },
+      "source_flag": "calibrated",
+      "sum_alpha_train": null,
+      "z_i": 62.0
+    }
+  ]
+}
